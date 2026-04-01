@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Generator</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Theme Picker -->
+    <div id="theme-picker" class="no-print">
+      <button
+        class="theme-swatch"
+        data-theme="navy"
+        title="Navy"
+        aria-label="Navy theme"
+      >
+        <span style="background: #0f1535"></span>
+        <span style="background: #5b8ef5"></span>
+      </button>
+      <button
+        class="theme-swatch"
+        data-theme="emerald"
+        title="Emerald"
+        aria-label="Emerald theme"
+      >
+        <span style="background: #062e1e"></span>
+        <span style="background: #34d399"></span>
+      </button>
+      <button
+        class="theme-swatch"
+        data-theme="sunset"
+        title="Sunset"
+        aria-label="Sunset theme"
+      >
+        <span style="background: #431407"></span>
+        <span style="background: #f59e0b"></span>
+      </button>
+      <button
+        class="theme-swatch"
+        data-theme="rose"
+        title="Rose"
+        aria-label="Rose theme"
+      >
+        <span style="background: #2d0a1e"></span>
+        <span style="background: #f472b6"></span>
+      </button>
+      <button
+        class="theme-swatch"
+        data-theme="slate"
+        title="Slate"
+        aria-label="Slate theme"
+      >
+        <span style="background: #1e293b"></span>
+        <span style="background: #94a3b8"></span>
+      </button>
+    </div>
+
+    <!-- Action Buttons -->
+    <div id="action-btns">
+      <button id="resetBtn" class="action-btn action-btn--reset">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+          />
+        </svg>
+        Reset
+      </button>
+      <button onclick="window.print()" class="action-btn action-btn--download">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"
+          />
+        </svg>
+        Download PDF
+      </button>
+    </div>
+
+    <main class="invoice-card">
+      <!-- Header -->
+      <header class="invoice-header">
+        <div>
+          <h1 class="invoice-title">INVOICE</h1>
+          <p class="invoice-number">
+            #<span contenteditable="true" data-field="invoiceNumber">0000</span>
+          </p>
+          <div class="header-from">
+            <p class="header-label">From</p>
+            <p contenteditable="true" data-field="fromName" class="header-name">
+              Your Name
+            </p>
+            <p
+              contenteditable="true"
+              data-field="fromAddress"
+              class="header-address"
+            >
+              Your Address
+            </p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Date box -->
+          <div class="date-box">
+            <label for="datePicker" class="header-label">Invoice Date</label>
+            <p
+              data-field="invoiceDateDisplay"
+              class="date-display"
+              onclick="document.getElementById('datePicker').showPicker()"
+            >
+              Select Date
+            </p>
+            <input
+              type="date"
+              id="datePicker"
+              data-field="invoiceDate"
+              value=""
+              aria-label="Invoice date"
+              class="date-input-hidden"
+            />
+          </div>
+
+          <!-- Bill To -->
+          <div class="bill-to">
+            <p class="header-label">Bill To</p>
+            <p
+              contenteditable="true"
+              data-field="billToName"
+              class="header-name"
+            >
+              Client Name
+            </p>
+            <p
+              contenteditable="true"
+              data-field="billToAddress"
+              class="header-address"
+            >
+              Client Address
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Table -->
+      <div class="invoice-content">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Amount</th>
+              <th class="no-print"></th>
+            </tr>
+          </thead>
+          <tbody id="lineItems">
+            <tr class="line-item">
+              <td contenteditable="true" data-field="description">
+                Description of services
+              </td>
+              <td contenteditable="true" data-field="amount">$0.00</td>
+              <td class="no-print">
+                <button
+                  class="remove-row"
+                  title="Remove line item"
+                  aria-label="Remove line item"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Add Row Button -->
+        <div class="no-print add-row-wrap">
+          <button id="addRowBtn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            Add Line Item
+          </button>
+        </div>
+
+        <!-- Totals -->
+        <div class="totals">
+          <div class="totals-row">
+            <span>Subtotal:</span>
+            <span data-field="subtotal">$0.00</span>
+          </div>
+          <div class="totals-row">
+            <span>Tax / VAT:</span>
+            <span data-field="taxVat">Exempt (Osek Patur)</span>
+          </div>
+          <div class="totals-total">
+            <span class="totals-total-label">TOTAL DUE:</span>
+            <span data-field="totalDue" class="totals-total-value"
+              >$0.00 USD</span
+            >
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="invoice-note">
+          <p class="invoice-note-title">Note</p>
+          <p class="invoice-note-text">
+            As an Exempt Dealer (Osek Patur) in Israel, no VAT is charged on
+            this invoice.
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="invoice-footer">
+        <p
+          contenteditable="true"
+          data-field="footerContact"
+          class="footer-contact"
+        >
+          Your Address · Your Phone · Your Email
+        </p>
+        <p class="footer-notice">
+          Exempt Dealer (Osek Patur) in Israel — No VAT is charged on this
+          invoice.
+        </p>
+      </footer>
+    </main>
+
+    <script src="invoice.js"></script>
+  </body>
+</html>
