@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Invoice Generator</title>
+    <title>Invoice Generator - Microsoft Windows</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <link href="style.css" rel="stylesheet" />
   </head>
   <body>
-    <!-- Theme Picker -->
+    <!-- Theme Picker (styled as Win2000 taskbar) -->
     <div id="theme-picker" class="no-print">
       <button
         class="theme-swatch"
@@ -20,7 +20,7 @@
         aria-label="Navy theme"
       >
         <span style="background: #0f1535"></span>
-        <span style="background: #5b8ef5"></span>
+        Navy
       </button>
       <button
         class="theme-swatch"
@@ -29,7 +29,7 @@
         aria-label="Emerald theme"
       >
         <span style="background: #062e1e"></span>
-        <span style="background: #34d399"></span>
+        Emerald
       </button>
       <button
         class="theme-swatch"
@@ -38,7 +38,7 @@
         aria-label="Sunset theme"
       >
         <span style="background: #431407"></span>
-        <span style="background: #f59e0b"></span>
+        Sunset
       </button>
       <button
         class="theme-swatch"
@@ -47,7 +47,7 @@
         aria-label="Rose theme"
       >
         <span style="background: #2d0a1e"></span>
-        <span style="background: #f472b6"></span>
+        Rose
       </button>
       <button
         class="theme-swatch"
@@ -56,7 +56,7 @@
         aria-label="Slate theme"
       >
         <span style="background: #1e293b"></span>
-        <span style="background: #94a3b8"></span>
+        Slate
       </button>
     </div>
 
@@ -76,7 +76,7 @@
             d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
           />
         </svg>
-        Reset
+        Reset Form
       </button>
       <button onclick="window.print()" class="action-btn action-btn--download">
         <svg
@@ -89,10 +89,10 @@
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
-            d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"
+            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
           />
         </svg>
-        Download PDF
+        Print / Save PDF
       </button>
     </div>
 
@@ -100,9 +100,10 @@
       <!-- Header -->
       <header class="invoice-header">
         <div>
-          <h1 class="invoice-title">INVOICE</h1>
+          <span style="margin-right:4px; font-size:14px;">🧾</span>
+          <h1 class="invoice-title">Invoice Generator</h1>
           <p class="invoice-number">
-            #<span contenteditable="true" data-field="invoiceNumber">0000</span>
+            &nbsp;— #<span contenteditable="true" data-field="invoiceNumber">0000</span>
           </p>
           <div class="header-from">
             <p class="header-label">From</p>
@@ -116,6 +117,12 @@
             >
               Your Address
             </p>
+          </div>
+          <!-- Win2000 window controls -->
+          <div style="margin-left:auto; display:flex; gap:2px; align-items:center;">
+            <button class="win-ctrl win-ctrl--min" title="Minimize" aria-label="Minimize">_</button>
+            <button class="win-ctrl win-ctrl--max" title="Maximize" aria-label="Maximize">□</button>
+            <button class="win-ctrl win-ctrl--close" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
 
