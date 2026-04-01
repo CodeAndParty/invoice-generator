@@ -27,6 +27,48 @@
   --font-sys: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, Arial, sans-serif;
 }
 
+/* ── Theme Variations ────────────────────────────────────────── */
+
+[data-theme="navy"] {
+  --win-desktop:       #008080;
+  --win-title-from:    #000080;
+  --win-title-to:      #1084d0;
+  --win-blue-sel:      #000080;
+  --win-blue-sel-text: #ffffff;
+}
+
+[data-theme="emerald"] {
+  --win-desktop:       #004d40;
+  --win-title-from:    #004d40;
+  --win-title-to:      #26a69a;
+  --win-blue-sel:      #00695c;
+  --win-blue-sel-text: #ffffff;
+}
+
+[data-theme="sunset"] {
+  --win-desktop:       #5d4037;
+  --win-title-from:    #bf360c;
+  --win-title-to:      #ff9800;
+  --win-blue-sel:      #e65100;
+  --win-blue-sel-text: #ffffff;
+}
+
+[data-theme="rose"] {
+  --win-desktop:       #4a148c;
+  --win-title-from:    #880e4f;
+  --win-title-to:      #ec407a;
+  --win-blue-sel:      #ad1457;
+  --win-blue-sel-text: #ffffff;
+}
+
+[data-theme="slate"] {
+  --win-desktop:       #37474f;
+  --win-title-from:    #263238;
+  --win-title-to:      #607d8b;
+  --win-blue-sel:      #455a64;
+  --win-blue-sel-text: #ffffff;
+}
+
 *,
 *::before,
 *::after {
