@@ -1,5 +1,59 @@
 const STORAGE_KEY = "invoiceData";
 const THEME_KEY = "invoiceTheme";
+const WIN2000_KEY = "win2000Mode";
+
+// ── Windows 2000 Easter Egg ──────────────────────────────────
+
+const SECRET_CODE = "win2000";
+let secretBuffer = "";
+
+function toggleWin2000(forceState) {
+  const isActive = forceState !== undefined ? forceState : !document.body.classList.contains("win2000");
+  document.body.classList.toggle("win2000", isActive);
+  localStorage.setItem(WIN2000_KEY, isActive ? "true" : "false");
+  
+  // Fun audio feedback (optional, won't error if not supported)
+  if (isActive) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = 800;
+      gain.gain.value = 0.1;
+      osc.start();
+      osc.stop(ctx.currentTime + 0.15);
+    } catch (e) { /* silent fail */ }
+  }
+}
+
+// Restore saved win2000 state
+if (localStorage.getItem(WIN2000_KEY) === "true") {
+  document.body.classList.add("win2000");
+}
+
+// Listen for secret code typing
+document.addEventListener("keydown", (e) => {
+  // Don't capture when typing in editable fields
+  if (e.target.isContentEditable || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+    return;
+  }
+  
+  // Build the buffer
+  secretBuffer += e.key.toLowerCase();
+  
+  // Keep only last N characters (length of secret)
+  if (secretBuffer.length > SECRET_CODE.length) {
+    secretBuffer = secretBuffer.slice(-SECRET_CODE.length);
+  }
+  
+  // Check for match
+  if (secretBuffer === SECRET_CODE) {
+    toggleWin2000();
+    secretBuffer = "";
+  }
+});
 
 // ── Theme ────────────────────────────────────────────────────
 
